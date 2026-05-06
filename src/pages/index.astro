@@ -1,0 +1,63 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const title = "佳里奇美醫院神經外科推薦 | 鄭鴻翔醫師";
+const description =
+  "認識鄭鴻翔醫師，專精神經外科、脊椎與腦部疾病微創治療評估，於佳里奇美與永康奇美提供門診服務。";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Physician",
+  name: "鄭鴻翔醫師",
+  medicalSpecialty: "Neurosurgery",
+  hospitalAffiliation: {
+    "@type": "Hospital",
+    name: "佳里奇美醫院",
+  },
+  affiliation: [
+    {
+      "@type": "Hospital",
+      name: "佳里奇美醫院",
+    },
+    {
+      "@type": "Hospital",
+      name: "永康奇美",
+    },
+  ],
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "中山醫學大學醫學系",
+  },
+  knowsAbout: [
+    "高頻熱凝下背痛疼痛控制與脊椎關節再生療法（超微創電針療法）",
+    "腦部腫瘤與腦部血管手術",
+    "脊椎微創手術",
+    "脊椎單通道/雙通道內視鏡手術",
+    "脊椎骨水泥灌漿手術",
+    "超音波導引神經解套注射",
+    "微創高頻熱凝療法",
+  ],
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "台南市佳里區",
+    addressCountry: "TW",
+  },
+};
+---
+
+<Layout title={title} description={description} schema={schema}>
+  <main>
+    <h1>鄭鴻翔醫師</h1>
+    <p>
+      鄭鴻翔醫師深耕神經外科領域，專精於脊椎與腦部疾病的微創治療評估，重視深入淺出的醫病溝通與個別化照護。
+    </p>
+    <p>
+      門診時間：星期一晚上佳里奇美、星期四晚上永康奇美、星期五早上與下午佳里奇美。
+    </p>
+    <ul>
+      <li><a href="https://medhub.chimei.org.tw/webopd/jl/scheSelDoc">佳里預約掛號</a></li>
+      <li><a href="https://medhub.chimei.org.tw/webopd/yk/scheSelDoc">永康預約掛號</a></li>
+      <li><a href="https://www.chimei.org.tw/ClinicProgress/class.aspx">當前門診進度查詢</a></li>
+    </ul>
+  </main>
+</Layout>

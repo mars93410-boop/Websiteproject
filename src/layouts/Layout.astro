@@ -1,0 +1,77 @@
+---
+import "../styles/global.css";
+
+type JsonLd = Record<string, unknown> | Record<string, unknown>[];
+
+interface Props {
+  title?: string;
+  description: string;
+  region?: string;
+  specialty?: string;
+  doctorName?: string;
+  siteName?: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  ogType?: "website" | "article" | "profile";
+  locale?: string;
+  noindex?: boolean;
+  schema?: JsonLd;
+}
+
+const {
+  title,
+  description,
+  region = "佳里奇美醫院",
+  specialty = "神經外科推薦",
+  doctorName = "鄭鴻翔醫師",
+  siteName = "鄭鴻翔醫師神經外科",
+  canonicalPath,
+  ogImage = "/og-image.jpg",
+  ogType = "website",
+  locale = "zh_TW",
+  noindex = false,
+  schema,
+} = Astro.props;
+
+const pageTitle = title ?? `${region}${specialty} | ${doctorName}`;
+const siteUrl = Astro.site ?? Astro.url;
+const canonicalUrl = new URL(canonicalPath ?? Astro.url.pathname, siteUrl).toString();
+const absoluteOgImage = new URL(ogImage, siteUrl).toString();
+const jsonLd = schema ? JSON.stringify(schema) : undefined;
+---
+
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content={locale} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={absoluteOgImage} />
+    <meta property="og:image:alt" content={`${pageTitle} 分享圖片`} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absoluteOgImage} />
+
+    {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
+
+    <slot name="head" />
+    <slot name="jsonLd" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
